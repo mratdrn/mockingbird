@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eminem - Mockingbird</title>
+<style>
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #111;
+  overflow: hidden;
+  position: relative;
+  color: #fff;
+}
+.wrap {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+img {
+  max-width: 90%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 12px;
+  z-index: 2;
+  position: relative;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 3;
+}
+.play-btn {
+  pointer-events: auto;
+  width: 120px;
+  height: 120px;
+  font-size: 36px;
+  background: rgba(255,0,0,0.8);
+  border-radius: 50%;
+  border: 2px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: transform .15s, background .15s;
+}
+.play-btn:active {
+  transform: scale(.97);
+}
+.meta {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: rgba(0,0,0,0.4);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  z-index: 4;
+}
+.heart {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: red;
+  transform: rotate(45deg);
+  top: -10px;
+  border-radius: 2px;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+.heart::before, .heart::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: red;
+  border-radius: 50%;
+}
+.heart::before { top: -6px; left: 0; }
+.heart::after { left: -6px; top: 0; }
+@keyframes fall {
+  0% { transform: translateY(0) rotate(45deg); opacity:0.9; }
+  100% { transform: translateY(100vh) rotate(45deg); opacity:0; }
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <img id="photo" src="image.png" alt="Eminem - Mockingbird">
+  <div class="overlay">
+    <button id="play" class="play-btn" aria-label="Müziği oynat">▶</button>
+  </div>
+  <div class="meta">Eminem - Mockingbird | Dokunarak müziği başlatın</div>
+</div>
+
+<audio id="audio" src="eminem.mp3" preload="auto" playsinline></audio>
+
+<script>
+const audio = document.getElementById('audio');
+const playBtn = document.getElementById('play');
+const wrap = document.getElementById('wrap');
+
+playBtn.addEventListener('click', () => {
+  audio.play().then(() => {
+    playBtn.style.display = 'none';
+  }).catch(err => {
+    console.log(err);
+    alert('Müziği çalamadı. Lütfen tarayıcıda tekrar deneyin.');
+  });
+});
+
+audio.addEventListener('ended', () => {
+  playBtn.style.display = 'flex';
+});
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+  heart.style.background = `hsl(${Math.random() * 360}, 100%, 60%)`;
+  wrap.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 200);
+</script>
+</body>
+</html>
