@@ -22,6 +22,9 @@ mockingbird/
 ├── eminem.mp3  
 └── README.md  
 
+### Live Demo
+You can view the project live here: [https://mratdrn.github.io/mockingbird/]
+
 ---
 
 ## TÜRKÇE
@@ -47,3 +50,6 @@ mockingbird/
 ├── image.png  
 ├── eminem.mp3  
 └── README.md
+
+### Canlı Önizleme
+Projeyi canlı olarak görmek için: [https://mratdrn.github.io/mockingbird/]
